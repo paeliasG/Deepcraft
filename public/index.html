@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DEEPCRAFT — Escave seu conhecimento</title><link rel="stylesheet" href="/style.css"></head>
+<body><div class="bg-grid"></div><header><div class="brand"><span class="pick">⛏</span><div><b>DEEPCRAFT</b><small>ESCAVE SEU CONHECIMENTO</small></div></div><button id="soundToggle" class="ghost">♫ SOM: ON</button></header>
+<main>
+<section id="home" class="panel home">
+  <div class="eyebrow">✦ MINCRAFT JAVA TRIVIA ✦</div><h1>Até onde você<br><em>consegue cavar?</em></h1>
+  <p class="muted">20 perguntas. 10 segundos cada. Respostas raras escavam mais fundo.</p>
+  <div class="formgrid"><label>Seu nickname Java<input id="nickname" maxlength="16" placeholder="Ex.: Steve"></label>
+  <label>Modo de revelação<select id="homeRevealMode"><option value="simultaneous">Todas ao mesmo tempo</option><option value="individual">Uma por vez</option></select></label></div>
+  <div class="actions"><button id="create" class="primary">⛏ Criar sala</button></div>
+  <div class="joinrow"><input id="roomCode" placeholder="CÓDIGO DA SALA" maxlength="6"><button id="join" class="secondary">Entrar</button></div>
+  <div id="homeError" class="error"></div>
+  <div class="footnote">Multiplayer online • até 12 jogadores • Java Edition</div>
+</section>
+<section id="lobby" class="panel hidden">
+  <div class="eyebrow">SALA DE ESCAVAÇÃO</div><div class="roomcode">CÓDIGO <strong id="code"></strong><button id="copyCode" class="tiny">Copiar</button></div>
+  <h2>Equipe de mineração</h2><div id="players" class="players"></div>
+  <div id="hostSettings"><label>Revelação<select id="lobbyReveal"><option value="simultaneous">Simultânea</option><option value="individual">Individual</option></select></label><button id="start" class="primary wide">INICIAR PARTIDA ⛏</button></div>
+  <p id="lobbyWait" class="muted"></p>
+</section>
+<section id="game" class="hidden">
+  <div class="gamebar"><div><small>RODADA</small><b id="round">01/20</b></div><div class="timer"><b id="timer">10.0</b><small>SEGUNDOS</small></div><div><small>SUA ESCAVAÇÃO</small><b id="depth">0 blocos</b></div></div>
+  <div class="progress"><div id="timebar"></div></div>
+  <div class="gamegrid">
+    <div class="panel questionpanel"><div class="eyebrow" id="category">CATEGORIA</div><h2 id="question">Carregando pergunta...</h2>
+      <div class="searchwrap"><div id="suggestions" class="suggestions hidden"></div><input id="answerInput" autocomplete="off" placeholder="Digite para pesquisar..." disabled><button id="submit" class="primary" disabled>ESCAVAR</button></div>
+      <div id="answerStatus" class="status">Escolha uma resposta para escavar.</div>
+      <div class="answered" id="answered"></div>
+    </div>
+    <div class="panel minepanel"><div class="minehead"><b>SEU POÇO</b><span id="depthLabel">SUPERFÍCIE</span></div><div class="mine" id="mine"><div class="surface">⛏ SUPERFÍCIE</div><div class="shaft" id="shaft"></div></div></div>
+  </div>
+  <div class="panel leaderboard"><div class="eyebrow">PLACAR DA SALA</div><div id="leaderboard"></div></div>
+</section>
+<section id="roundReveal" class="panel hidden"><div class="eyebrow">RESULTADO DA RODADA</div><h2 id="revealTitle">Escavação concluída</h2><div id="results" class="results"></div><p class="muted">A próxima pergunta começa automaticamente.</p></section>
+<section id="finished" class="panel hidden"><div class="eyebrow">FIM DA EXPEDIÇÃO</div><h1>MINERAÇÃO<br><em>CONCLUÍDA!</em></h1><div id="finalRanking" class="results"></div><button id="backHome" class="primary wide">VOLTAR AO INÍCIO</button></section>
+</main><div id="toast" class="toast"></div>
+<script src="/socket.io/socket.io.js"></script><script src="/app.js"></script></body></html>
